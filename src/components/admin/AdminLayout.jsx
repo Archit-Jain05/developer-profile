@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
-  FiAward, FiBookOpen, FiBriefcase, FiExternalLink, FiFolder, FiInbox, FiLogOut, FiUser,
+  FiAward, FiBookOpen, FiBriefcase, FiEdit3, FiExternalLink, FiFolder, FiInbox, FiLogOut, FiUser,
 } from "react-icons/fi";
 import { signOut } from "../../hooks/useAuth.js";
 import { supabase } from "../../lib/supabase.js";
@@ -14,6 +14,7 @@ const TABS = [
   { to: "/admin/experience", label: "Experience", icon: FiBriefcase },
   { to: "/admin/education", label: "Education", icon: FiBookOpen },
   { to: "/admin/projects", label: "Projects", icon: FiFolder },
+  { to: "/admin/posts", label: "Blog", icon: FiEdit3 },
   { to: "/admin/messages", label: "Messages", icon: FiInbox },
 ];
 

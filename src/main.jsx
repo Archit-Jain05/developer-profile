@@ -5,6 +5,7 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import PublicSite from "./components/public/PublicSite.jsx";
 import ContactPage from "./components/public/ContactPage.jsx";
+import { BlogIndex, BlogPost } from "./components/public/Blog.jsx";
 
 // The home page opens with a scroll-driven scene, so a reload should start at
 // the top, not wherever the browser remembers the visitor was.
@@ -19,6 +20,8 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<PublicSite />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blog" element={<BlogIndex />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route
           path="/admin/*"
           element={

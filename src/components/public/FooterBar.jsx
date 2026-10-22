@@ -10,7 +10,8 @@ import RollText from "./RollText.jsx";
  */
 export default function FooterBar({ profile, onHome = false }) {
   const year = new Date().getFullYear();
-  const pages = LINKS.filter((link) => !link.route);
+  // The page sections, then Blog (a page of its own); Contact has its own column.
+  const pages = LINKS.filter((link) => !link.route || link.href === "/blog");
   const elsewhere = [
     { label: "GitHub", href: profile.github_url },
     { label: "LinkedIn", href: profile.linkedin_url },
@@ -33,9 +34,15 @@ export default function FooterBar({ profile, onHome = false }) {
           <ul>
             {pages.map((link) => (
               <li key={link.href}>
-                <a href={onHome ? link.href : `/${link.href}`}>
-                  <RollText>{link.label}</RollText>
-                </a>
+                {link.route ? (
+                  <Link to={link.href}>
+                    <RollText>{link.label}</RollText>
+                  </Link>
+                ) : (
+                  <a href={onHome ? link.href : `/${link.href}`}>
+                    <RollText>{link.label}</RollText>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

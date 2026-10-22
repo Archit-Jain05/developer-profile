@@ -20,14 +20,14 @@ export default function CrudTab({ config }) {
     const { data, error } = await supabase
       .from(config.table)
       .select("*")
-      .order("sort_order", { ascending: true });
+      .order(config.order?.column ?? "sort_order", { ascending: config.order?.ascending ?? true });
     if (error) {
       setLoadState({ state: "error", message: error.message });
       return;
     }
     setItems(data);
     setLoadState({ state: "ready", message: "" });
-  }, [config.table]);
+  }, [config.table, config.order]);
 
   useEffect(() => {
     load();
@@ -38,7 +38,8 @@ export default function CrudTab({ config }) {
     setEditing(null);
   };
 
-  async function save(data) {
+  async function save(formData) {
+    const data = config.beforeSave ? config.beforeSave(formData) : formData;
     if (editing === "new") {
       const nextOrder = items.reduce((max, i) => Math.max(max, i.sort_order ?? 0), 0) + 1;
       const { error } = await supabase.from(config.table).insert({ ...data, sort_order: nextOrder });
@@ -90,7 +91,7 @@ export default function CrudTab({ config }) {
       <header className="admin-panel__head">
         <div>
           <h1>{config.title}</h1>
-          <p className="muted">Shown on the site in this order.</p>
+          <p className="muted">{config.note ?? "Shown on the site in this order."}</p>
         </div>
         {editing === null && (
           <button type="button" className="btn btn--primary" onClick={() => setEditing("new")}>
@@ -151,12 +152,16 @@ export default function CrudTab({ config }) {
                 {s.subtitle && <span className="muted">{s.subtitle}</span>}
               </div>
               <div className="admin-row__actions">
-                <button type="button" className="icon-btn" aria-label="Move up" disabled={busy || index === 0} onClick={() => move(index, -1)}>
-                  <FiArrowUp />
-                </button>
-                <button type="button" className="icon-btn" aria-label="Move down" disabled={busy || index === items.length - 1} onClick={() => move(index, 1)}>
-                  <FiArrowDown />
-                </button>
+                {!config.order && (
+                  <>
+                    <button type="button" className="icon-btn" aria-label="Move up" disabled={busy || index === 0} onClick={() => move(index, -1)}>
+                      <FiArrowUp />
+                    </button>
+                    <button type="button" className="icon-btn" aria-label="Move down" disabled={busy || index === items.length - 1} onClick={() => move(index, 1)}>
+                      <FiArrowDown />
+                    </button>
+                  </>
+                )}
                 <button type="button" className="icon-btn" aria-label={`Edit ${s.title}`} onClick={() => setEditing(item)}>
                   <FiEdit2 />
                 </button>

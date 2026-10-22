@@ -3,6 +3,9 @@ import { FiTrash2, FiUpload, FiX } from "react-icons/fi";
 import { SKILL_ICONS, getSkillIcon } from "../../data/iconMap.js";
 import { acceptFor, validateFile } from "../../lib/storage.js";
 import { supabase } from "../../lib/supabase.js";
+import { uploadMedia } from "../../lib/storage.js";
+import PostBody from "../public/PostBody.jsx";
+import "../public/Blog.css";
 
 /**
  * Renders one form field. File fields keep the chosen File in `pendingFiles`
@@ -39,6 +42,12 @@ export function Field({ field, value, error, onChange, pendingFile, onPickFile }
       control = (
         <input {...common} type="month" value={value} onChange={(e) => onChange(e.target.value)} />
       );
+      break;
+    case "date":
+      control = <input {...common} type="date" value={value} onChange={(e) => onChange(e.target.value)} />;
+      break;
+    case "markdown":
+      control = <MarkdownEditor {...common} value={value} onChange={onChange} folder={field.folder} />;
       break;
     case "url":
       control = (
@@ -106,6 +115,86 @@ export function Field({ field, value, error, onChange, pendingFile, onPickFile }
           {error}
         </span>
       )}
+    </div>
+  );
+}
+
+/**
+ * A writing box for a blog post. Plain text with light formatting (headings,
+ * bold, lists, links), a button that uploads an image and drops it in at the
+ * cursor, and a preview that shows the post as readers will see it.
+ */
+function MarkdownEditor({ value, onChange, folder = "blog", ...rest }) {
+  const area = useRef(null);
+  const picker = useRef(null);
+  const [preview, setPreview] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  // Wraps the selection (or inserts a snippet) and puts the cursor back.
+  const insert = (before, after = "", placeholder = "") => {
+    const el = area.current;
+    const start = el?.selectionStart ?? value.length;
+    const end = el?.selectionEnd ?? value.length;
+    const chosen = value.slice(start, end) || placeholder;
+    onChange(value.slice(0, start) + before + chosen + after + value.slice(end));
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(start + before.length, start + before.length + chosen.length);
+    });
+  };
+
+  const addImage = async (file) => {
+    if (!file) return;
+    setBusy(true);
+    setProblem("");
+    try {
+      const url = await uploadMedia(file, folder, "image");
+      insert("\n\n![", `](${url})\n\n`, "Describe the image");
+    } catch (error) {
+      setProblem(error.message ?? "Upload failed.");
+    } finally {
+      setBusy(false);
+      if (picker.current) picker.current.value = "";
+    }
+  };
+
+  return (
+    <div className="md-editor">
+      <div className="md-editor__bar" role="toolbar" aria-label="Formatting">
+        <button type="button" onClick={() => insert("## ", "", "Heading")}>Heading</button>
+        <button type="button" onClick={() => insert("**", "**", "bold")}>Bold</button>
+        <button type="button" onClick={() => insert("*", "*", "italic")}>Italic</button>
+        <button type="button" onClick={() => insert("\n- ", "", "List item")}>List</button>
+        <button type="button" onClick={() => insert("[", "](https://)", "link text")}>Link</button>
+        <button type="button" onClick={() => insert("\n> ", "", "Quote")}>Quote</button>
+        <button type="button" onClick={() => picker.current?.click()} disabled={busy}>
+          <FiUpload aria-hidden="true" /> {busy ? "Uploading…" : "Add image"}
+        </button>
+        <button type="button" className={preview ? "is-on" : ""} aria-pressed={preview} onClick={() => setPreview((p) => !p)}>
+          {preview ? "Edit" : "Preview"}
+        </button>
+        <input ref={picker} type="file" accept={acceptFor("image")} hidden onChange={(e) => addImage(e.target.files?.[0])} />
+      </div>
+      {preview ? (
+        <div className="post__body md-editor__preview">
+          {value.trim() ? <PostBody source={value} /> : <p>Nothing to preview yet.</p>}
+        </div>
+      ) : (
+        <textarea
+          {...rest}
+          ref={area}
+          rows={18}
+          className="md-editor__area"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="Write your post here. Leave a blank line between paragraphs."
+        />
+      )}
+      <p className="muted md-editor__hint">
+        ## Heading, **bold**, *italic*, - list, &gt; quote, [text](https://link). Images upload to your media library.
+      </p>
+      {problem && <span className="field__error">{problem}</span>}
     </div>
   );
 }

@@ -5,5 +5,6 @@ export const LINKS = [
   { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
   { href: "#skills", label: "Skills" },
+  { href: "/blog", label: "Blog", route: true },
   { href: "/contact", label: "Contact", route: true },
 ];

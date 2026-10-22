@@ -13,6 +13,9 @@ export function toFormValues(fields, item = {}) {
       case "month":
         values[field.name] = raw ? String(raw).slice(0, 7) : "";
         break;
+      case "date":
+        values[field.name] = raw ? String(raw).slice(0, 10) : field.default ?? "";
+        break;
       case "number":
         values[field.name] = raw ?? field.default ?? "";
         values[field.name] = values[field.name] === "" ? "" : String(values[field.name]);
@@ -66,6 +69,10 @@ export function fromFormValues(fields, values, extraValidate) {
       case "month":
         if (!/^\d{4}-\d{2}$/.test(text)) errors[field.name] = `${label} must be a month.`;
         data[field.name] = `${text}-01`;
+        break;
+      case "date":
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) errors[field.name] = `${label} must be a date.`;
+        data[field.name] = `${text}T12:00:00Z`;
         break;
       case "url":
         if (!URL_RE.test(text)) errors[field.name] = `${label} must start with http:// or https://`;

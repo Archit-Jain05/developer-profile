@@ -52,6 +52,23 @@ for (const table of CONTENT_TABLES) {
   });
 }
 
+// Blog posts (migration 20261014000000_blog_posts.sql): drafts stay private.
+await check("anon sees only published posts", async () => {
+  const { data, error } = await anon.from("posts").select("published");
+  return !error && data.every((row) => row.published === true);
+});
+
+await check("anon cannot insert a post", async () => {
+  const { error } = await anon.from("posts").insert({ title: "hacked", slug: "hacked", published: true });
+  return Boolean(error);
+});
+
+await check("anon update and delete on posts change nothing", async () => {
+  const upd = await anon.from("posts").update({ title: "hacked" }).not("id", "is", null).select();
+  const del = await anon.from("posts").delete().not("id", "is", null).select();
+  return (Boolean(upd.error) || upd.data.length === 0) && (Boolean(del.error) || del.data.length === 0);
+});
+
 await check("anon can submit a contact message", async () => {
   const { error } = await anon
     .from("messages")
