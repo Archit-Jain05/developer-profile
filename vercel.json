@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/montrack", "destination": "/montrack/index.html" },
+    { "source": "/montrack/privacy-policy", "destination": "/montrack/privacy-policy.html" },
+    { "source": "/montrack/delete-data", "destination": "/montrack/delete-data.html" },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montrack privacy policy</title>
+<meta name="description" content="How the Montrack expense tracker handles your data: it stays on your phone, with no ads, analytics or account with us.">
+<link rel="icon" href="/montrack/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/montrack/montrack.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/montrack" aria-label="Montrack home">
+      <svg viewBox="25 25 58 58" aria-hidden="true"><path d="M35.6 72.4A26 26 0 1 1 72.4 72.4" fill="none" stroke="#26262a" stroke-width="6" stroke-linecap="round"/><path d="M35.6 72.4A26 26 0 1 1 78 44" fill="none" stroke="#33dbf5" stroke-width="6" stroke-linecap="round"/><path d="M45.5 43.5H62.5M45.5 50H62.5M48.5 43.5C59 43.5 59.5 57 48.5 57L61 67.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Montrack
+    </a>
+    <nav aria-label="Montrack pages">
+      <a href="/montrack/privacy-policy" aria-current="page">Privacy policy</a>
+      <a href="/montrack/delete-data">Delete your data</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Montrack privacy policy</h1>
+    <p class="meta">Effective 5 November 2026. Applies to the Montrack app for Android.</p>
+
+    <section class="summary" aria-labelledby="short">
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>Your money data stays on your phone. Montrack has no account with us, no ads and no analytics.</li>
+        <li>We, the developer, never receive your expenses, bills or anything else you enter.</li>
+        <li>Bill scanning reads the photo on your phone. Google's ML Kit, which does the reading, sends Google basic device and usage information, never the photo or its text.</li>
+        <li>Sync is optional, off by default, and only goes to a server address you enter yourself.</li>
+      </ul>
+    </section>
+
+    <h2>Who makes Montrack</h2>
+    <p>Montrack is made by Archit Jain, an independent developer in India. If you have a question about this policy or your data, email <a href="mailto:architjain2005@gmail.com">architjain2005@gmail.com</a>.</p>
+
+    <h2>What Montrack stores on your phone</h2>
+    <p>Montrack keeps what you enter in its private storage on your phone, which other apps can't read and we can't see:</p>
+    <ul>
+      <li>Expenses: amount, category, note, date and how you paid (UPI, card or cash).</li>
+      <li>Bills you scan: the photo and the items read from it.</li>
+      <li>Your budget, category caps, payday, income, savings goals and upcoming payments.</li>
+      <li>Money you've lent or owe, including the names of the people you type in.</li>
+      <li>Your name and email, if you add them in Profile.</li>
+      <li>Settings, such as the fingerprint lock, and the categories Montrack learns for merchants in statements you import.</li>
+    </ul>
+
+    <h2>When information leaves your phone</h2>
+
+    <h3>Bill scanning</h3>
+    <p>When you scan a bill, Montrack uses Google ML Kit's text recognition, which runs on your phone. The photo and the text read from it are processed on the device and are not sent to Google or to us.</p>
+    <p>ML Kit does send Google some information about your device and how the feature was used, such as the phone model, the Android version and events like the scanner starting, for diagnostics and usage analytics. Google describes this in its <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>, and says this data is encrypted in transit and not passed to third parties.</p>
+
+    <h3>Sync to your own server (optional)</h3>
+    <p>Sync is off unless you turn it on in Profile. If you do, Montrack sends your expenses, categories, upcoming payments, income, savings goals, money lent and owed, budget, payday, and your name and email from Profile to the server address you enter. It also sends the email and password you sign in with. Bill photos and the fingerprint lock setting stay on your phone.</p>
+    <p>That server is run by you, or by someone you choose. We don't run Montrack sync servers and have no access to them. Montrack only connects over https, except to private network addresses such as your home Wi-Fi or Tailscale. On plain home Wi-Fi without https, your data is not encrypted while it travels across that network.</p>
+
+    <h3>Android backup</h3>
+    <p>If Google backup is turned on in your phone's settings, Android may include Montrack's data in your phone's backup to your Google account. Android and your Google account manage this backup, not us, and you can turn it off in your phone's settings.</p>
+
+    <h3>Home-screen widget</h3>
+    <p>If you add the Montrack widget, it shows how much you have left to spend today on your home screen, where anyone who can see your screen can read it.</p>
+
+    <h3>Statements you import</h3>
+    <p>Bank statements you import are read on your phone and are not uploaded anywhere.</p>
+
+    <h2>What Montrack doesn't do</h2>
+    <ul>
+      <li>It shows no ads.</li>
+      <li>It has no analytics, tracking or crash-reporting tools.</li>
+      <li>It doesn't sell or share your data with anyone.</li>
+      <li>It doesn't read your SMS messages, notifications, contacts or location.</li>
+      <li>It doesn't create an account with us.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Internet</td><td>For optional sync, and for ML Kit's diagnostics described above.</td></tr>
+          <tr><td>Fingerprint</td><td>For the optional fingerprint lock. Android checks your fingerprint and only tells Montrack whether it matched. Montrack never sees fingerprint data.</td></tr>
+          <tr><td>Camera and photos</td><td>Montrack doesn't hold camera or photo-library permission. To scan a bill, it opens your camera app or Android's photo picker, and only receives the one photo you take or choose.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Montrack also includes standard system permissions that its home-screen widget and libraries need, such as checking the network connection and running after your phone restarts. None of them give it access to your personal information.</p>
+
+    <h2>Keeping and deleting your data</h2>
+    <p>Your data stays on your phone until you delete it. You can delete single items in the app, or everything at once by clearing Montrack's storage or uninstalling it. <a href="/montrack/delete-data">Delete your Montrack data</a> has step-by-step instructions, including for sync and backups.</p>
+
+    <h2>Children</h2>
+    <p>Montrack isn't made for children. We don't collect personal information from anyone, children included.</p>
+
+    <h2>Your rights</h2>
+    <p>Because your data stays on your phone or on a server you chose, we don't hold any personal information about you to access, correct or delete. If you have a question or a request, email <a href="mailto:architjain2005@gmail.com">architjain2005@gmail.com</a> and we'll reply.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we'll update this page and the date at the top. If a change affects what happens to your data, we'll also mention it in the app's update notes.</p>
+  </main>
+
+  <footer>
+    <span>© 2026 Archit Jain</span>
+    <a href="mailto:architjain2005@gmail.com">architjain2005@gmail.com</a>
+    <a href="/">architjain.in</a>
+  </footer>
+</div>
+</body>
+</html>

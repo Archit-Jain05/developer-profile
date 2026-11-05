@@ -1,0 +1,86 @@
+/* Montrack's public pages: same ground, accent and type as the app. Self-hosted font, no third-party requests. */
+@font-face { font-family: "Rubik"; font-weight: 400; font-display: swap; src: url("fonts/Rubik-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Rubik"; font-weight: 500; font-display: swap; src: url("fonts/Rubik-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Rubik"; font-weight: 700; font-display: swap; src: url("fonts/Rubik-Bold.ttf") format("truetype"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --line: #26262a;
+  --text: #f2f2f0;
+  --muted: #a3a3a9;
+  --accent: #33dbf5;
+  --accent-ink: #33dbf5;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --line: #e2e2de;
+    --text: #141416;
+    --muted: #55555c;
+    --accent: #33dbf5;
+    --accent-ink: #00708a; /* cyan text on white needs to be darker to read */
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 "Rubik", system-ui, sans-serif;
+}
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+
+header.top { display: flex; align-items: center; gap: 16px; padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+header.top a { display: flex; align-items: center; gap: 16px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
+header.top svg { width: 40px; height: 40px; flex: none; }
+header.top nav { margin-left: auto; display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+header.top nav a { font-weight: 500; font-size: 15px; color: var(--muted); }
+header.top nav a[aria-current="page"] { color: var(--text); }
+
+h1 { font-size: clamp(32px, 7vw, 44px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 16px; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.3; margin: 48px 0 16px; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 17px; margin: 32px 0 8px; font-weight: 700; }
+p, ul, ol { margin: 0 0 16px; }
+ul, ol { padding-left: 24px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--muted); }
+strong { font-weight: 500; }
+.lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.meta { color: var(--muted); font-size: 15px; }
+
+a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 32px 0; }
+.summary h2 { margin-top: 0; }
+.summary ul { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 48px; margin-bottom: 24px; }
+.steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-ink); font-weight: 700; font-size: 15px;
+}
+
+footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; display: flex; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+
+@media (max-width: 480px) {
+  header.top { flex-wrap: wrap; }
+  header.top nav { margin-left: 0; width: 100%; justify-content: flex-start; }
+}
