@@ -68,7 +68,9 @@ function Tags({ tags }) {
 
 function PostCard({ post, featured }) {
   return (
-    <article className={`post-card${featured ? " post-card--featured" : ""}`}>
+    <article
+      className={`post-card${featured ? " post-card--featured" : ""}${post.cover_url ? "" : " post-card--no-cover"}`}
+    >
       <Link to={`/blog/${post.slug}`} className="post-card__link">
         {post.cover_url && (
           <div className="post-card__cover">

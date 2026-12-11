@@ -93,18 +93,27 @@
   margin-bottom: var(--sp-10);
 }
 
+/* The link spans both rows of the card, so the cover can run beside the text
+   and the tags; the text sits on the shared middle line, and the pair stays
+   centred on the cover. */
 .post-card--featured .post-card__link {
   grid-column: 1 / -1;
+  grid-row: 1 / span 2;
   grid-template-columns: subgrid;
-  align-items: center;
+  grid-template-rows: subgrid;
+  column-gap: var(--grid-gap);
 }
 
 .post-card--featured .post-card__cover {
   grid-column: 1 / span 7;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 .post-card--featured .post-card__text {
   grid-column: 8 / span 5;
+  grid-row: 1;
+  align-self: end;
 }
 
 .post-card--featured .post-card__title {
@@ -114,6 +123,14 @@
 
 .post-card--featured .tags {
   grid-column: 8 / span 5;
+  grid-row: 2;
+  align-self: start;
+}
+
+/* No cover: the text takes the whole width instead of leaving a gap. */
+.post-card--no-cover .post-card__text,
+.post-card--no-cover .tags {
+  grid-column: 1 / -1;
 }
 
 .blog__grid {
@@ -300,10 +317,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .post-card--featured .post-card__link {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
   .post-card--featured .post-card__cover,
   .post-card--featured .post-card__text,
   .post-card--featured .tags {
     grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
   }
 }
 
